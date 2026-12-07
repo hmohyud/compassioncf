@@ -199,7 +199,8 @@ em { font-style: italic; }
 .ftr-grid a:hover { color: var(--amber); }
 .ftr-tag { margin-top: 18px; font: italic 300 18px var(--serif); color: rgba(255,255,255,.6); }
 .ftr-base { margin-top: 50px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; }
-/* Thom Bond's social links */
+/* rows of social icons: the footer's ("Follow Us", the foundation's own accounts) and Thom Bond's own, on his
+   Board card and beside the contact form ("Follow Thom Bond"); see FOUNDATION_SOCIAL and SOCIAL in tools/build_pages.py */
 .social { margin-top: 28px; }
 .social ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
 .social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.82); text-decoration: none; transition: color .3s, border-color .3s; }
@@ -943,6 +944,9 @@ html:is(:lang(hi), :lang(ar)) :is(.hero h1, .phero h1) { font-size: clamp(38px, 
   .ftr-grid > div > a:not(.brand) { padding: 9px 0; }
   .ftr-base { margin-top: 34px; }
   .social a { width: 44px; height: 44px; }
+  /* the footer's six icons stay on one row, a little smaller on the narrowest phones */
+  .ftr .social ul { display: grid; grid-template-columns: repeat(6, minmax(0, 44px)); gap: 8px; }
+  .ftr .social a { width: 100%; height: auto; aspect-ratio: 1; }
 
   /* ---- page hero and body ---- */
   .phero { padding: 122px 0 76px; }

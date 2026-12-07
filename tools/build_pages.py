@@ -34,10 +34,23 @@ SOCIAL = [
     ('podcast', 'https://thombond.buzzsprout.com/', 'Engineering Peace podcast', 'Engineering Peace, Thom Bond’s podcast'),
 ]
 
-def social(s, cls='social', heading='Follow Thom Bond'):
+# The footer of every page links to the foundation's own accounts, sent by Debra Chew by email (relayed on
+# 7 December 2026): "The social icons in the footer of compassioncf.com still go to Thom's personal accounts."
+# YouTube and the podcast are still Thom's ("You can leave the YouTube icon as it is for now"). SOCIAL above,
+# Thom's own, stays where the page speaks of Thom: his card on the Board page, and beside the contact form.
+FOUNDATION_SOCIAL = [
+    ('instagram', 'https://www.instagram.com/compassioncf.inc/', 'Instagram', 'Compassion Course Foundation on Instagram'),
+    ('facebook', 'https://www.facebook.com/people/Compassion-Course-Foundation/61596807223799/', 'Facebook', 'Compassion Course Foundation on Facebook'),
+    ('x', 'https://x.com/compassioncf', 'X', 'Compassion Course Foundation on X'),
+    ('linkedin', 'https://www.linkedin.com/company/compassioncf/', 'LinkedIn', 'Compassion Course Foundation on LinkedIn'),
+    SOCIAL[3],   # YouTube
+    SOCIAL[4],   # the podcast
+]
+
+def social(s, cls='social', heading='Follow Thom Bond', links=SOCIAL):
     items = ''.join(
         f'\n            <li><a href="{u}" target="_blank" rel="noopener" title="{t}" aria-label="{a}"><svg aria-hidden="true"><use href="{s}img/social.svg#{i}"/></svg></a></li>'
-        for i, u, t, a in SOCIAL)
+        for i, u, t, a in links)
     h = f'<h4>{heading}</h4>' if heading else ''
     return f'''<div class="{cls}">
           {h}
@@ -87,7 +100,7 @@ def footer(r, home=False):
       <div>
         <a class="brand" href="{brand}"><img src="{s}img/mark.png" alt="" width="40" height="37"><span>Compassion Course<small>Foundation</small></span></a>
         <p class="ftr-tag">Peace Education for Everyone, Everywhere, All at Once.</p>
-        {social(s)}
+        {social(s, heading='Follow Us', links=FOUNDATION_SOCIAL)}
       </div>
       <div>
         <h4>Quick links</h4>
